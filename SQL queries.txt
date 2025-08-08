@@ -1,0 +1,77 @@
+SELECT e.ename, e.job, e.sal
+FROM emp e
+JOIN dept d ON e.deptno = d.deptno
+WHERE d.dname = 'SALES' AND e.sal > 1500
+ORDER BY e.sal DESC;
+
+=============================================
+
+SELECT d.dname, AVG(e.sal) AS avg_salary
+FROM emp e
+JOIN dept d ON e.deptno = d.deptno
+GROUP BY d.dname;
+
+==============================================
+
+SELECT e.ename, d.dname, e.sal
+FROM emp e
+INNER JOIN dept d ON e.deptno = d.deptno;
+
+==========================================================
+
+SELECT e.ename, d.dname
+FROM emp e
+LEFT JOIN dept d ON e.deptno = d.deptno;
+
+==========================================================
+
+SELECT e.ename, d.dname
+FROM emp e
+RIGHT JOIN dept d ON e.deptno = d.deptno;
+
+====================================================================
+
+SELECT ename, sal
+FROM emp
+WHERE sal > (SELECT AVG(sal) FROM emp);
+
+===============================================================
+
+SELECT ename, deptno
+FROM emp
+WHERE deptno = (
+    SELECT deptno FROM emp WHERE ename = 'BLAKE'
+);
+
+==============================================================
+
+SELECT deptno, SUM(sal) AS total_salary
+FROM emp
+GROUP BY deptno;
+
+================================================================
+
+SELECT MAX(sal) AS highest_salary, MIN(sal) AS lowest_salary
+FROM emp;
+
+=======================================================================
+
+CREATE VIEW dept_salary_summary1 AS
+SELECT d.dname, AVG(e.sal) AS avg_salary, COUNT(e.empno) AS emp_count
+FROM emp e
+JOIN dept d ON e.deptno = d.deptno
+GROUP BY d.dname;
+=================================================================
+
+
+SELECT * FROM dept_salary_summary;
+
+===========================================================================
+
+
+CREATE INDEX idx_emp_deptno ON emp(deptno);
+
+===============================================================================
+
+
+CREATE INDEX idx_emp_sal ON emp(sal);
